@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Odes by Blessfield — For Her</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Cinzel+Decorative:wght@400;700&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --dp:#2D0A4E; --rp:#5B1F8A; --vp:#8B35C6; --sp:#C4A0E8; --pp:#EDE0F8;
+  --dk:#9B1B6A; --vk:#D43F8D; --sk:#F0A0CB; --bk:#FDE8F3;
+  --wh:#FDFAFF; --ow:#F5EFF9; --go:#E8C56A; --dr:#1A0530;
+  --glass:rgba(255,255,255,0.10); --gb:rgba(255,255,255,0.20);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Raleway',sans-serif;background:var(--dr);color:var(--wh);min-height:100vh;overflow-x:hidden;cursor:none;}
+
+/* CURSOR */
+.cur{width:12px;height:12px;background:var(--vk);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);mix-blend-mode:screen;transition:width .3s,height .3s,background .3s;}
+.cur-r{width:36px;height:36px;border:1.5px solid var(--sk);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);opacity:.6;}
+
+/* BG */
+.bg{position:fixed;inset:0;z-index:0;
+  background:
+    radial-gradient(ellipse 60% 50% at 15% 15%,rgba(91,31,138,.35) 0%,transparent 65%),
+    radial-gradient(ellipse 50% 45% at 88% 18%,rgba(155,27,106,.28) 0%,transparent 65%),
+    radial-gradient(ellipse 80% 60% at 50% 100%,rgba(45,10,78,.7) 0%,transparent 70%),
+    #0f0220;
+  pointer-events:none;}
+.orb{position:fixed;border-radius:50%;filter:blur(110px);pointer-events:none;animation:orbF 24s ease-in-out infinite;}
+.o1{width:500px;height:500px;background:rgba(91,31,138,.18);top:-15%;left:-10%;animation-delay:0s;}
+.o2{width:380px;height:380px;background:rgba(155,27,106,.15);top:25%;right:-8%;animation-delay:8s;}
+.o3{width:440px;height:440px;background:rgba(45,10,78,.25);bottom:5%;left:10%;animation-delay:16s;}
+@keyframes orbF{0%,100%{opacity:.7;transform:translate(0,0);}50%{opacity:.9;transform:translate(20px,-15px);}}
+
+.wrap{position:relative;z-index:1;}
+
+@keyframes up{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+@keyframes linegrow{from{transform:scaleX(0);}to{transform:scaleX(1);}}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 0 0 rgba(212,63,141,0);}50%{box-shadow:0 0 40px 8px rgba(212,63,141,.18);}}
+
+/* ── LANDING ── */
+#landing{
+  min-height:100vh;
+  display:grid;
+  grid-template-rows:1fr auto 1fr;
+  align-items:center;
+  padding:0;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+  transition:opacity 1.1s ease,transform 1.1s ease;
+}
+#landing.exit{opacity:0;transform:scale(1.04) translateY(-20px);pointer-events:none;}
+
+/* Thin horizontal rule across full width */
+.land-rule{
+  position:absolute;
+  top:50%; left:0; right:0;
+  height:1px;
+  background:linear-gradient(90deg,transparent 0%,rgba(212,63,141,.25) 20%,rgba(196,160,232,.35) 50%,rgba(212,63,141,.25) 80%,transparent 100%);
+  transform:scaleX(0);
+  transform-origin:center;
+  animation:linegrow 1.4s 1.2s cubic-bezier(.77,0,.18,1) forwards;
+  pointer-events:none;
+}
+
+/* Vertical edge lines */
+.land-vedge{
+  position:absolute;
+  top:10%; bottom:10%;
+  width:1px;
+  background:linear-gradient(180deg,transparent,rgba(196,160,232,.15),transparent);
+  opacity:0;
+  animation:fadeIn 1s 1.8s ease forwards;
+}
+.land-vedge.left{left:clamp(1.5rem,5vw,4rem);}
+.land-vedge.right{right:clamp(1.5rem,5vw,4rem);}
+
+/* Corner marks */
+.corner{position:absolute;width:18px;height:18px;opacity:0;animation:fadeIn .8s 2s ease forwards;}
+.corner svg{width:100%;height:100%;}
+.c-tl{top:clamp(1.2rem,3vw,2.5rem);left:clamp(1.2rem,3vw,2.5rem);}
+.c-tr{top:clamp(1.2rem,3vw,2.5rem);right:clamp(1.2rem,3vw,2.5rem);transform:scaleX(-1);}
+.c-bl{bottom:clamp(1.2rem,3vw,2.5rem);left:clamp(1.2rem,3vw,2.5rem);transform:scaleY(-1);}
+.c-br{bottom:clamp(1.2rem,3vw,2.5rem);right:clamp(1.2rem,3vw,2.5rem);transform:scale(-1);}
+
+/* Main landing content wrapper */
+.land-body{
+  grid-row:2;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:clamp(2.5rem,6vh,5rem) clamp(1.5rem,5vw,3rem);
+  gap:0;
+}
+
+/* Date pill */
+.iwd-date{
+  display:inline-flex;align-items:center;gap:.6rem;
+  font-family:'Raleway',sans-serif;
+  font-size:.62rem;font-weight:700;letter-spacing:.38em;text-transform:uppercase;
+  color:rgba(255,255,255,.5);
+  margin-bottom:clamp(2rem,5vh,3.5rem);
+  opacity:0;animation:up .7s .1s ease forwards;
+}
+.iwd-date::before,.iwd-date::after{
+  content:'';display:block;width:28px;height:1px;
+  background:rgba(196,160,232,.35);
+}
+
+/* IWD hero headline */
+.iwd-hero{
+  display:flex;flex-direction:column;align-items:center;
+  margin-bottom:clamp(1.8rem,4vh,3rem);
+}
+
+.iwd-label{
+  font-family:'Raleway',sans-serif;
+  font-size:clamp(.58rem,.9vw,.72rem);
+  font-weight:700;letter-spacing:.45em;text-transform:uppercase;
+  color:var(--vk);
+  margin-bottom:clamp(.8rem,2vh,1.4rem);
+  opacity:0;animation:up .8s .25s ease forwards;
+}
+
+.iwd-title{
+  font-family:'Playfair Display',serif;
+  font-weight:700;
+  font-size:clamp(3.2rem,10vw,8.5rem);
+  line-height:.92;
+  letter-spacing:-.02em;
+  color:#fff;
+  margin-bottom:.15em;
+  opacity:0;animation:up 1s .4s ease forwards;
+}
+.iwd-title span{display:block;}
+.iwd-title .t-intl{
+  font-size:clamp(1rem,2.8vw,2rem);
+  font-weight:400;font-style:italic;
+  letter-spacing:.06em;
+  color:var(--sp);
+  margin-bottom:.3em;
+  font-family:'Playfair Display',serif;
+}
+.iwd-title .t-womens{
+  background:linear-gradient(100deg,#fff 0%,var(--sk) 50%,var(--sp) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.iwd-title .t-day{
+  font-size:clamp(2.2rem,6.5vw,5.5rem);
+  color:var(--vk);
+  -webkit-text-fill-color:initial;
+  background:none;
+  letter-spacing:.08em;
+}
+
+.iwd-year{
+  font-family:'Raleway',sans-serif;
+  font-size:clamp(.6rem,1.2vw,.85rem);
+  font-weight:300;letter-spacing:.5em;
+  color:rgba(196,160,232,.45);
+  margin-top:1rem;
+  opacity:0;animation:up .8s .65s ease forwards;
+}
+
+/* Divider ornament */
+.land-div{
+  display:flex;align-items:center;gap:1.4rem;
+  width:100%;max-width:440px;
+  margin:clamp(1.5rem,3.5vh,2.5rem) 0;
+  opacity:0;animation:up .7s .75s ease forwards;
+}
+.land-div-line{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(196,160,232,.3));}
+.land-div-line.r{background:linear-gradient(270deg,transparent,rgba(196,160,232,.3));}
+.land-div-gem{font-size:.75rem;color:var(--go);letter-spacing:.2em;}
+
+/* Tagline */
+.iwd-tagline{
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+  font-size:clamp(.88rem,1.8vw,1.08rem);
+  color:rgba(255,255,255,.55);
+  max-width:380px;
+  line-height:1.75;
+  margin-bottom:clamp(2rem,5vh,3.5rem);
+  opacity:0;animation:up .9s .85s ease forwards;
+}
+
+/* Name input zone */
+.land-input-zone{
+  width:100%;max-width:400px;
+  display:flex;flex-direction:column;align-items:center;gap:1rem;
+  opacity:0;animation:up 1s 1s ease forwards;
+}
+
+.name-label{
+  font-family:'Raleway',sans-serif;
+  font-size:.6rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;
+  color:rgba(196,160,232,.5);
+}
+
+.name-field{
+  width:100%;
+  padding:.9rem 1.6rem;
+  background:rgba(255,255,255,.05);
+  border:none;
+  border-bottom:1.5px solid rgba(196,160,232,.3);
+  border-radius:0;
+  color:white;
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+  font-size:1.15rem;
+  letter-spacing:.05em;
+  outline:none;
+  text-align:center;
+  transition:border-color .35s,background .35s;
+  background:transparent;
+}
+.name-field::placeholder{color:rgba(196,160,232,.3);}
+.name-field:focus{
+  border-bottom-color:var(--vk);
+  background:transparent;
+}
+
+.cta{
+  width:100%;
+  padding:1.05rem 2rem;
+  background:transparent;
+  border:1.5px solid rgba(212,63,141,.6);
+  border-radius:0;
+  color:white;
+  font-family:'Raleway',sans-serif;
+  font-weight:600;font-size:.7rem;letter-spacing:.35em;text-transform:uppercase;
+  cursor:none;
+  position:relative;overflow:hidden;
+  transition:background .3s,border-color .3s,letter-spacing .3s;
+  animation:pulseGlow 4s 2s ease infinite;
+}
+.cta::before{
+  content:'';position:absolute;
+  inset:0;
+  background:linear-gradient(135deg,rgba(212,63,141,.18),rgba(139,53,198,.14));
+  opacity:0;transition:opacity .35s;
+}
+.cta:hover{border-color:var(--vk);letter-spacing:.42em;}
+.cta:hover::before{opacity:1;}
+.cta:active{letter-spacing:.3em;}
+
+/* Bottom micro-text */
+.land-micro{
+  position:absolute;bottom:clamp(1.2rem,3vh,2rem);left:50%;transform:translateX(-50%);
+  font-size:.58rem;font-weight:400;letter-spacing:.22em;text-transform:uppercase;
+  color:rgba(196,160,232,.28);
+  white-space:nowrap;
+  opacity:0;animation:fadeIn 1s 2.2s ease forwards;
+}
+
+/* ── POEM PAGE ── */
+#poem-page{display:none;min-height:100vh;}
+#poem-page.visible{display:block;}
+
+.pph{padding:1.6rem 2rem;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(196,160,232,.12);position:sticky;top:0;background:rgba(26,5,48,.85);backdrop-filter:blur(20px);z-index:50;opacity:0;animation:up .8s .1s ease forwards;}
+.plogo{font-family:'Cinzel Decorative',serif;font-size:clamp(.65rem,2vw,.85rem);letter-spacing:.2em;background:linear-gradient(90deg,var(--sk),var(--sp));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hacts{display:flex;gap:.8rem;align-items:center;}
+.ibtn{width:40px;height:40px;border-radius:50%;border:1px solid rgba(196,160,232,.28);background:rgba(255,255,255,.06);color:var(--sp);display:flex;align-items:center;justify-content:center;cursor:none;transition:background .25s,border-color .25s,transform .25s;}
+.ibtn:hover{background:rgba(212,63,141,.2);border-color:var(--vk);transform:scale(1.08);color:white;}
+
+/* Hero banner */
+.phero{padding:clamp(3rem,8vw,7rem) 2rem clamp(2rem,5vw,4rem);text-align:center;position:relative;overflow:hidden;}
+.phero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 70% at 50% 30%,rgba(155,27,106,.2) 0%,transparent 70%);pointer-events:none;}
+.ctag{display:inline-block;background:linear-gradient(90deg,var(--dk),var(--rp));color:white;font-size:.62rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;padding:.4rem 1.2rem;border-radius:50px;margin-bottom:1.4rem;opacity:0;animation:up .8s .2s ease forwards;}
+.pname{font-family:'Cinzel Decorative',serif;font-size:clamp(2rem,7vw,4.5rem);font-weight:700;line-height:1.1;background:linear-gradient(135deg,#fff 0%,var(--sk) 45%,var(--go) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:.6rem;opacity:0;animation:up .9s .4s ease forwards;}
+.porn{display:flex;align-items:center;gap:1rem;justify-content:center;margin:1.2rem 0;opacity:0;animation:up .8s .55s ease forwards;}
+.ol{flex:0 0 60px;height:1px;background:linear-gradient(90deg,transparent,var(--vk));}
+.olr{background:linear-gradient(90deg,var(--vk),transparent);}
+.og{color:var(--go);font-size:1.1rem;}
+.csub{font-size:.68rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--sk);margin-bottom:.5rem;opacity:0;animation:up .8s .6s ease forwards;}
+.ptitle{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(1rem,2.8vw,1.5rem);color:rgba(255,255,255,.65);opacity:0;animation:up .8s .7s ease forwards;}
+
+/* Poem card */
+.pmain{max-width:760px;margin:0 auto;padding:0 1.5rem 4rem;}
+.pcard{background:rgba(93,31,140,.14);backdrop-filter:blur(28px);border:1px solid rgba(196,160,232,.18);border-radius:28px;padding:clamp(2.5rem,6vw,4.5rem) clamp(2rem,5vw,4rem);box-shadow:0 40px 100px rgba(45,10,78,.5),inset 0 1px 0 rgba(255,255,255,.08);position:relative;overflow:hidden;opacity:0;animation:up 1s .5s ease forwards;}
+.pcard::before{content:'';position:absolute;top:-120px;right:-80px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(212,63,141,.1) 0%,transparent 70%);pointer-events:none;}
+.pcard::after{content:'';position:absolute;bottom:-100px;left:-60px;width:250px;height:250px;border-radius:50%;background:radial-gradient(circle,rgba(139,53,198,.08) 0%,transparent 70%);pointer-events:none;}
+
+.stanza{font-family:'Playfair Display',serif;font-size:clamp(1.02rem,2.2vw,1.2rem);line-height:2.1;color:rgba(255,255,255,.88);margin-bottom:2.2em;padding-left:1.2rem;border-left:2px solid transparent;transition:border-color .4s;}
+.stanza:hover{border-left-color:var(--vk);}
+.stanza em{color:var(--sk);font-style:italic;}
+.stanza strong{color:var(--go);font-weight:500;}
+
+.pcoda{margin-top:2.8rem;padding:1.8rem 2rem;background:linear-gradient(135deg,rgba(155,27,106,.17),rgba(139,53,198,.13));border:1px solid rgba(212,63,141,.22);border-radius:16px;font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(.92rem,2vw,1.08rem);color:var(--sk);text-align:center;line-height:1.9;}
+
+/* Interaction bar */
+.ibar{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:2.4rem;flex-wrap:wrap;opacity:0;animation:up .8s 1.2s ease forwards;}
+.rg{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;}
+.rbtn{display:flex;align-items:center;gap:.4rem;background:rgba(255,255,255,.06);border:1px solid rgba(196,160,232,.22);color:var(--sp);font-family:'Raleway',sans-serif;font-size:.76rem;font-weight:500;letter-spacing:.05em;padding:.55rem 1rem;border-radius:50px;cursor:none;transition:all .25s;}
+.rbtn:hover,.rbtn.act{background:rgba(212,63,141,.2);border-color:var(--vk);color:var(--sk);transform:scale(1.04);}
+.rc{font-size:.76rem;color:rgba(196,160,232,.7);}
+.sg{display:flex;gap:.6rem;}
+.spill{display:flex;align-items:center;gap:.5rem;background:linear-gradient(135deg,var(--dk),var(--rp));color:white;border:none;font-family:'Raleway',sans-serif;font-weight:600;font-size:.73rem;letter-spacing:.15em;text-transform:uppercase;padding:.6rem 1.4rem;border-radius:50px;cursor:none;box-shadow:0 4px 18px rgba(155,27,106,.4);transition:transform .25s,box-shadow .25s;}
+.spill:hover{transform:translateY(-2px);box-shadow:0 8px 26px rgba(155,27,106,.55);}
+
+/* Comments */
+.cs{margin-top:2.8rem;opacity:0;animation:up .8s 1.4s ease forwards;}
+.cs h3{font-family:'Playfair Display',serif;font-size:1rem;font-weight:400;font-style:italic;color:var(--sp);margin-bottom:1.2rem;display:flex;align-items:center;gap:.6rem;}
+.cs h3::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(196,160,232,.3),transparent);}
+.cf{display:flex;gap:.8rem;margin-bottom:1.4rem;align-items:flex-end;}
+.cf textarea{flex:1;background:rgba(255,255,255,.06);border:1.5px solid rgba(196,160,232,.22);border-radius:16px;color:white;font-family:'Raleway',sans-serif;font-size:.86rem;line-height:1.6;padding:.9rem 1.2rem;resize:none;outline:none;min-height:64px;max-height:120px;transition:border-color .3s,box-shadow .3s;}
+.cf textarea::placeholder{color:rgba(196,160,232,.35);}
+.cf textarea:focus{border-color:rgba(212,63,141,.45);box-shadow:0 0 0 3px rgba(212,63,141,.1);}
+.csub2{width:42px;height:42px;flex-shrink:0;border-radius:50%;background:linear-gradient(135deg,var(--dk),var(--rp));border:none;color:white;display:flex;align-items:center;justify-content:center;cursor:none;box-shadow:0 4px 14px rgba(155,27,106,.4);transition:transform .25s,box-shadow .25s;}
+.csub2:hover{transform:scale(1.1);box-shadow:0 6px 20px rgba(155,27,106,.55);}
+.cl{display:flex;flex-direction:column;gap:.8rem;}
+.ci{background:rgba(255,255,255,.04);border:1px solid rgba(196,160,232,.1);border-radius:14px;padding:.9rem 1.2rem;animation:up .5s ease forwards;}
+.ca{font-size:.73rem;font-weight:600;letter-spacing:.08em;color:var(--sk);margin-bottom:.3rem;}
+.ct{font-family:'Playfair Display',serif;font-size:.88rem;color:rgba(255,255,255,.74);line-height:1.65;}
+
+/* Toast */
+.toast{position:fixed;bottom:2.5rem;left:50%;transform:translateX(-50%) translateY(100px);background:linear-gradient(135deg,var(--dk),var(--rp));color:white;font-family:'Raleway',sans-serif;font-weight:600;font-size:.76rem;letter-spacing:.1em;padding:.9rem 2.2rem;border-radius:50px;box-shadow:0 12px 40px rgba(155,27,106,.5);transition:transform .5s cubic-bezier(.34,1.56,.64,1);z-index:9000;pointer-events:none;white-space:nowrap;}
+.toast.show{transform:translateX(-50%) translateY(0);}
+
+/* Particles */
+.pt{position:fixed;border-radius:50%;pointer-events:none;animation:pdrift linear infinite;opacity:0;z-index:0;}
+@keyframes pdrift{0%{opacity:0;transform:translateY(105vh) rotate(0deg);}8%{opacity:var(--op,.3);}92%{opacity:var(--op,.15);}100%{opacity:0;transform:translateY(-10vh) rotate(720deg);}}
+
+/* Responsive */
+@media(max-width:600px){
+  .pcard{padding:2rem 1.5rem;}
+  .ibar{gap:.6rem;}
+  .cf{flex-direction:column;}
+  .csub2{width:100%;height:40px;border-radius:50px;}
+  .pph{padding:1.2rem 1rem;}
+  .land-vedge{display:none;}
+  .corner{display:none;}
+  .land-rule{display:none;}
+}
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:var(--dr);}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--vp),var(--dk));border-radius:3px;}
+</style>
+</head>
+<body>
+<div class="cur" id="cur"></div>
+<div class="cur-r" id="curR"></div>
+<div class="bg"></div>
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+
+<div class="wrap">
+
+<!-- LANDING -->
+<section id="landing">
+
+  <!-- Decorative structural lines -->
+  <div class="land-rule"></div>
+  <div class="land-vedge left"></div>
+  <div class="land-vedge right"></div>
+
+  <!-- Corner marks -->
+  <div class="corner c-tl"><svg viewBox="0 0 18 18" fill="none"><path d="M1 17V1h16" stroke="rgba(196,160,232,0.35)" stroke-width="1"/></svg></div>
+  <div class="corner c-tr"><svg viewBox="0 0 18 18" fill="none"><path d="M1 17V1h16" stroke="rgba(196,160,232,0.35)" stroke-width="1"/></svg></div>
+  <div class="corner c-bl"><svg viewBox="0 0 18 18" fill="none"><path d="M1 17V1h16" stroke="rgba(196,160,232,0.35)" stroke-width="1"/></svg></div>
+  <div class="corner c-br"><svg viewBox="0 0 18 18" fill="none"><path d="M1 17V1h16" stroke="rgba(196,160,232,0.35)" stroke-width="1"/></svg></div>
+
+  <div class="land-body">
+
+    <!-- Date stamp -->
+    <p class="iwd-date">March 8 &nbsp;·&nbsp; 2025</p>
+
+    <!-- Hero headline -->
+    <div class="iwd-hero">
+      <p class="iwd-label">Celebrated in verse by Blessfield</p>
+      <h1 class="iwd-title">
+        <span class="t-intl">International</span>
+        <span class="t-womens">Women's</span>
+        <span class="t-day">Day</span>
+      </h1>
+      <p class="iwd-year">A Celebration in Verse &nbsp;·&nbsp; 46 Personal Odes</p>
+    </div>
+
+    <!-- Divider -->
+    <div class="land-div">
+      <div class="land-div-line"></div>
+      <span class="land-div-gem">✦ ✦ ✦</span>
+      <div class="land-div-line r"></div>
+    </div>
+
+    <!-- Tagline -->
+    <p class="iwd-tagline">A personal poem was written for you — enter your name to unveil it.</p>
+
+    <!-- Input zone -->
+    <div class="land-input-zone">
+      <span class="name-label">Your name</span>
+      <input class="name-field" type="text" id="nameInput" placeholder="Enter your name…" maxlength="40" autocomplete="off" spellcheck="false">
+      <button class="cta" onclick="unveilPoem()">Unveil My Ode</button>
+    </div>
+
+  </div>
+
+  <p class="land-micro">Each poem is written for you alone</p>
+</section>
+
+<!-- POEM PAGE -->
+<section id="poem-page">
+  <header class="pph">
+    <span class="plogo">Odes by Blessfield</span>
+    <div class="hacts">
+      <button class="ibtn" onclick="sharePoem()" title="Share">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+      </button>
+      <button class="ibtn" onclick="goBack()" title="Back">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="phero">
+    <div class="ctag" id="careerTag">For the Future Journalist</div>
+    <h2 class="pname" id="poemName"></h2>
+    <div class="porn">
+      <div class="ol"></div><span class="og">✦</span><div class="ol olr"></div>
+    </div>
+    <p class="csub" id="careerSub"></p>
+    <p class="ptitle" id="poemTitle"></p>
+  </div>
+
+  <div class="pmain">
+    <div class="pcard">
+      <div id="poemBody"></div>
+      <div class="pcoda" id="poemCoda"></div>
+    </div>
+
+    <div class="ibar">
+      <div class="rg">
+        <button class="rbtn" onclick="react(this,'💜')"><span>💜</span><span class="rc" id="r1">0</span></button>
+        <button class="rbtn" onclick="react(this,'🔥')"><span>🔥</span><span class="rc" id="r2">0</span></button>
+        <button class="rbtn" onclick="react(this,'✨')"><span>✨</span><span class="rc" id="r3">0</span></button>
+        <button class="rbtn" onclick="react(this,'👑')"><span>👑</span><span class="rc" id="r4">0</span></button>
+      </div>
+      <div class="sg">
+        <button class="spill" onclick="sharePoem()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          Share
+        </button>
+      </div>
+    </div>
+
+    <div class="cs">
+      <h3>Leave a reflection</h3>
+      <div class="cf">
+        <textarea id="commentText" placeholder="Share what this poem means to you…" rows="2" maxlength="300"></textarea>
+        <button class="csub2" onclick="postComment()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </div>
+      <div class="cl" id="commentsList"></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* CURSOR */
+const cur=document.getElementById('cur'),curR=document.getElementById('curR');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function ar(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;curR.style.left=rx+'px';curR.style.top=ry+'px';requestAnimationFrame(ar);})();
+
+/* PARTICLES */
+(function(){
+  const c=['#D43F8D','#8B35C6','#E8C56A','#C4A0E8','#F0A0CB'];
+  for(let i=0;i<22;i++){
+    const p=document.createElement('div');p.className='pt';
+    const s=3+Math.random()*8;
+    p.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}vw;background:${c[Math.floor(Math.random()*c.length)]};animation-duration:${14+Math.random()*16}s;animation-delay:${Math.random()*20}s;--op:${.15+Math.random()*.3};`;
+    document.body.appendChild(p);
+  }
+})();
+
+/* ── 46 POEMS ── */
+const POEMS=[
+{career:"Communicator",sub:"International Women's Day · A Voice the World Will Hear",title:"Today I Pause to Recognise You",
+stanzas:["Today I pause to recognise you, <em>{N}</em>.\nNot just as a classmate beside me,\nbut as a <strong>voice the world will one day hear</strong>.","I see the curiosity in the questions you ask.\nI see the determination in the way you pursue truth.\nYou carry brilliance in your mind\nand courage in your voice.","One day your words will shape stories\nthat help the world understand itself.\nBut even today,\nI already see your power."],
+coda:"On this International Women's Day, I celebrate you, {N}."},
+
+{career:"Journalist",sub:"International Women's Day · The Storyteller in You",title:"A Remarkable Someone",
+stanzas:["When I look around our classroom,\nI see someone remarkable in you, <em>{N}</em>.\nYou sit with notebooks and ideas,\nbut I know those pages carry more than notes.","They carry <strong>stories waiting to be told</strong>.\nYou have the mind of a storyteller\nand the courage of a truth seeker.\nThe world of journalism needs voices like yours."],
+coda:"On this International Women's Day, I celebrate your strength, your brilliance, and your voice, {N}."},
+
+{career:"Communicator",sub:"International Women's Day · Your Voice, Your Purpose",title:"Remember Something",
+stanzas:["Today I want you to remember something, <em>{N}</em>.\n<strong>Your voice matters.</strong>","The questions you ask today\nwill one day become the stories the world reads.\nYou have a perspective that brings depth.\nYou have empathy that brings humanity.","I believe the world will become wiser\nbecause of the stories you will tell."],
+coda:"Happy International Women's Day, {N}."},
+
+
+{career:"Journalist",sub:"International Women's Day · A Future Journalist",title:"I Do Not Only See a Student",
+stanzas:["When I see you in class, <em>{N}</em>,\nI do not only see a student.\nI see a <strong>future journalist</strong>\nwhose voice will challenge silence.","You carry courage in your curiosity.\nYou carry brilliance in your thinking.\nThe world needs storytellers like you."],
+coda:"On this International Women's Day, I celebrate the strength and intelligence you embody, {N}."},
+
+{career:"Communicator",sub:"International Women's Day · Presence & Influence",title:"Your Presence Carries Influence",
+stanzas:["You may not always realize it, <em>{N}</em>,\nbut <strong>your presence carries influence</strong>.\nYour ideas make conversations richer.\nYour perspective brings clarity.","I believe that one day your words\nwill shape how people understand the world.\nBut even today,\nyou already inspire the space around you."],
+coda:"Happy International Women's Day, {N}."},
+
+{career:"Journalist",sub:"International Women's Day · The Curious Mind",title:"The Way You Think",
+stanzas:["I admire the way you think, <em>{N}</em>.\nYou observe carefully.\nYou ask questions boldly.\nThose are the qualities that shape <strong>extraordinary journalists</strong>.","I believe the world will hear your voice\nand learn something important from it."],
+coda:"On this International Women's Day, I celebrate your curiosity and strength, {N}."},
+
+{career:"Communicator",sub:"International Women's Day · Power in the Quiet Voice",title:"Power in the Quiet",
+stanzas:["You sit among us quietly sometimes, <em>{N}</em>,\nbut I know your voice carries power.\nYour thoughts have depth.\nYour perspective has value.","One day you will help shape stories\nthat influence conversations across nations.\nToday I simply want to remind you\nthat <strong>your voice already matters</strong>."],
+coda:"Happy International Women's Day, {N}."},
+
+{career:"Journalist",sub:"International Women's Day · Determination & Truth",title:"Determination That Refuses",
+stanzas:["I see determination in you, <em>{N}</em>.\nThe kind of determination that refuses\nto accept the world as it is\nwithout asking why.","That courage is powerful.\n<strong>Journalism needs minds like yours.</strong>"],
+coda:"On this International Women's Day, I celebrate the brilliance you carry, {N}."},
+
+{career:"Communicator",sub:"International Women's Day · The True Storyteller",title:"The Mark of a True Storyteller",
+stanzas:["When you speak, <em>{N}</em>,\nconversations become deeper.\nYour perspective reveals details\nthat others sometimes overlook.","That is the mark of a <strong>true storyteller</strong>.\nOne day the world will benefit\nfrom the stories you will tell."],
+coda:"On this International Women's Day, I celebrate your voice and your courage, {N}."},
+
+{career:"Communicator",sub:"International Women's Day · The Next Generation",title:"You Represent Something Powerful",
+stanzas:["You represent something powerful, <em>{N}</em>.\nThe next generation of women\nwho will <strong>shape media and culture</strong>.\nYour voice carries possibility.\nYour ideas carry impact.","I believe your words will influence the future."],
+coda:"Happy International Women's Day, {N}."},
+
+{career:"Journalist",sub:"International Women's Day · The Intellect Within",title:"Your Intellect Is Beautiful",
+stanzas:["I want you to know something today, <em>{N}</em>.\n<strong>Your intellect is beautiful.</strong>\nNot just your appearance,\nbut the way your mind sees the world.","You ask questions that challenge assumptions.\nThat is the beginning of powerful storytelling."],
+coda:"Happy International Women's Day, {N}."},
+
+{career:"Communicator",sub:"International Women's Day · Journalism & Humanity",title:"More Than Information",
+stanzas:["You remind me that journalism\nis not only about information, <em>{N}</em>.\nIt is about <strong>humanity</strong>.\nYour empathy gives stories meaning.\nYour insight gives them depth.","I believe the world will become kinder\nbecause of voices like yours."],
+coda:"Happy International Women's Day, {N}."},
+
+{career:"Journalist",sub:"International Women's Day · How Great Journalists Are Shaped",title:"There Is Strength in How You Pursue",
+stanzas:["There is strength in the way you pursue knowledge, <em>{N}</em>.\nYou listen carefully.\nYou observe thoughtfully.\nThose qualities <strong>shape great journalists</strong>.","One day people will read your work\nand see the world more clearly."],
+coda:"On this International Women's Day, I celebrate you, {N}."},
+
+{career:"Journalist",sub:"International Women's Day · The Courage to Question",title:"The Courage You Carry",
+stanzas:["I admire the courage you carry, <em>{N}</em>.\nIt takes courage to question power.\nIt takes courage to seek truth.\nYou are preparing for <strong>a profession that shapes nations</strong>.","And I believe you will do it remarkably."],
+coda:"Happy International Women's Day, {N}."},
+
+{career:"Communicator",sub:"International Women's Day · Voice & Transformation",title:"More Powerful Than You Realize",
+stanzas:["You are more powerful than you realize, <em>{N}</em>.\nYour voice carries influence.\nYour ideas carry transformation.\nOne day the stories you tell\nwill shape <strong>public conversations</strong>.","Today I celebrate the brilliance already within you."],
+coda:"Happy International Women's Day, {N}."},
+
+{career:"Journalist",sub:"International Women's Day · The Future of Storytelling",title:"The Future of Storytelling",
+stanzas:["When I see you learning and growing, <em>{N}</em>,\nI see the <strong>future of storytelling</strong>.\nYour curiosity opens doors.\nYour courage challenges silence.","Journalism becomes stronger\nbecause women like you choose this path."],
+coda:"Happy International Women's Day, {N}."},
+
+{career:"Communicator",sub:"International Women's Day · A Valuable Perspective",title:"Your Perspective Is Valuable",
+stanzas:["Your perspective is valuable, <em>{N}</em>.\nYou see the world through a lens\nthat reveals <strong>humanity</strong>.\nStories become richer\nbecause voices like yours exist."],
+coda:"On this International Women's Day, I celebrate your brilliance, {N}."},
+
+{career:"Communicator",sub:"International Women's Day · Resilience & Courage",title:"You Represent Resilience",
+stanzas:["You represent resilience, <em>{N}</em>.\nEvery challenge you overcome\nstrengthens the voice you carry.\nOne day your words will inspire others\nto <strong>speak with courage</strong>.","Today I celebrate your strength."],
+coda:"Happy International Women's Day, {N}."},
+
+{career:"Journalist",sub:"International Women's Day · Stories That Matter",title:"Your Voice Has Purpose",
+stanzas:["Your voice has purpose, <em>{N}</em>.\nYou are preparing yourself\nto tell <strong>stories that matter</strong>.\nStories that challenge injustice.\nStories that give people understanding.","The world needs journalists like you."],
+coda:"Happy International Women's Day, {N}."},
+
+{career:"Communicator",sub:"International Women's Day · The Power to Inspire",title:"I Believe in the Power You Carry",
+stanzas:["I believe in the power you carry, <em>{N}</em>.\nThe power to inform.\nThe power to inspire.\nOne day your voice will shape <strong>narratives that influence society</strong>.","Today I celebrate the brilliance you already embody."],
+coda:"Happy International Women's Day, {N}."},
+
+{career:"Communicator",sub:"International Women's Day · A Quiet Strength",title:"Today I Think About You",
+stanzas:["Today I find myself thinking about you, <em>{N}</em>.\nAbout the <strong>quiet strength</strong> you carry into every room.\nYou may simply sit in class beside me,\nbut I see something more than that.","I see someone whose voice will one day\ntell stories that matter.\nYou ask questions that reveal curiosity.\nYou listen in ways that show depth.","These small moments reveal something powerful.\nYou are becoming someone whose words\nwill help people understand the world better."],
+coda:"On this International Women's Day, I celebrate the brilliance, strength, and voice that live within you, {N}."},
+
+{career:"Journalist",sub:"International Women's Day · Determination in Learning",title:"The Future of Journalism",
+stanzas:["When I think about the future of journalism, <em>{N}</em>,\nI cannot help but think about you.\nI see the determination in the way you learn,\nthe focus in the way you observe the world.","These are not ordinary qualities.\nThey are the qualities of someone\nwho will one day tell stories\nthat <strong>shape conversations</strong>.","Your ideas bring new perspectives.\nYour presence adds depth to the spaces you enter.\nAnd even if the world has not heard your voice yet,\nI believe it will someday."],
+coda:"On this International Women's Day, I celebrate the courage and brilliance you carry, {N}."},
+
+{career:"Communicator",sub:"International Women's Day · Curiosity & Change",title:"The Way You See the World",
+stanzas:["There is something remarkable\nabout the way you see the world, <em>{N}</em>.\nYou notice details others sometimes overlook.\nYou ask questions others hesitate to ask.","That kind of <strong>curiosity is powerful</strong>.\nIt is the beginning of stories\nthat can change how people think\nand understand each other.","I believe the path you are walking\nwill lead you to powerful storytelling.\nAnd the world will become wiser\nbecause of the perspective you bring."],
+coda:"On this International Women's Day, I celebrate the strength and insight you carry, {N}."},
+
+{career:"Communicator",sub:"International Women's Day · Shaping Narratives",title:"You Are Not Just Studying",
+stanzas:["Today I want you to remember something important, <em>{N}</em>.\nYou are not just studying journalism.\nYou are preparing to <strong>shape the narratives of the future</strong>.","Your voice has meaning.\nYour ideas have influence.\nThe way you think adds depth to every conversation.","One day people will listen to your words\nand find clarity in the stories you tell.\nBut even today, in the small moments of learning,\nyour presence already inspires those around you."],
+coda:"On this International Women's Day, I celebrate the brilliance you embody, {N}."},
+
+{career:"Journalist",sub:"International Women's Day · Never Stop Asking Why",title:"The Curiosity That Lives Within You",
+stanzas:["I admire the curiosity that lives within you, <em>{N}</em>.\nThe way you observe the world\nas if every moment contains a story\nwaiting to be told.","That mindset is powerful.\nBecause the greatest storytellers\nare those who <strong>never stop asking why</strong>.\nYou carry that spirit with you.","And I believe the stories you will one day tell\nwill reveal truths the world needs to hear.\nYour voice will matter.\nYour perspective will matter."],
+coda:"On this International Women's Day, I celebrate the courage and brilliance you carry, {N}."},
+
+{career:"Communicator",sub:"International Women's Day · Strength That Refuses Silence",title:"Strength That Refuses Silence",
+stanzas:["You represent something powerful to me, <em>{N}</em>.\nYou represent <strong>the strength of women\nwho refuse to remain silent</strong>\nin a world that needs truth.","Every time you speak your ideas,\nyou remind me how important your voice is.\nYour intelligence is inspiring.\nYour perspective is refreshing.","And your presence brings strength\nto the spaces you enter.\nI believe the world will one day\nlisten carefully to the stories you tell."],
+coda:"On this International Women's Day, I celebrate the power of your voice, {N}."},
+
+{career:"Communicator",sub:"International Women's Day · Quiet Determination",title:"A Quiet Determination",
+stanzas:["There is a quiet determination in you\nthat I deeply admire, <em>{N}</em>.\nYou approach learning with focus.\nYou approach conversations with thoughtfulness.","These qualities shape powerful storytellers.\nBecause journalism is not only about information.\nIt is about <strong>understanding people\nand their experiences</strong>.","You carry that understanding naturally.\nAnd I believe the world will one day be shaped\nby the stories you choose to tell."],
+coda:"On this International Women's Day, I celebrate your strength and insight, {N}."},
+
+{career:"Communicator",sub:"International Women's Day · The Beauty of Your Mind",title:"The Brilliance in the Way Your Mind Works",
+stanzas:["Today I celebrate something extraordinary about you, <em>{N}</em>.\nNot just your presence in class,\nbut the <strong>brilliance in the way your mind works</strong>.\nYour ideas reveal depth.\nYour questions reveal courage.","You have the ability to see stories\nwhere others might see ordinary moments.\nThat gift will carry you far.","Because storytelling is not only about words.\nIt is about perspective.\nAnd your perspective is powerful."],
+coda:"On this International Women's Day, I celebrate the beauty of your intellect, {N}."},
+
+{career:"Communicator",sub:"International Women's Day · The Beginning of Power",title:"The Most Powerful Voices Begin Quietly",
+stanzas:["Sometimes the most powerful voices begin quietly, <em>{N}</em>.\nThey begin in classrooms, in conversations,\nin moments of curiosity.\nI see that beginning in you.","You carry a thoughtful mind\nand a courageous voice waiting to grow stronger.\nOne day the stories you tell\nwill travel farther than you imagine.","But even today, your ideas already matter."],
+coda:"On this International Women's Day, I celebrate the storyteller you are becoming, {N}."},
+
+{career:"Communicator",sub:"International Women's Day · Knowledge & Meaning",title:"How You Approach Knowledge",
+stanzas:["I admire the way you approach knowledge, <em>{N}</em>.\nYou listen carefully.\nYou think deeply.\nThose simple actions reveal something powerful.","They reveal someone who is preparing\nto tell <strong>meaningful stories</strong>.\nStories that inform.\nStories that inspire.\nStories that help society understand itself.","I believe your voice will one day carry great influence."],
+coda:"On this International Women's Day, I celebrate your strength and brilliance, {N}."},
+
+{career:"Journalist",sub:"International Women's Day · Honesty & Empathy",title:"Voices Rising",
+stanzas:["When I think about the future of media, <em>{N}</em>,\nI imagine voices like yours rising.\nVoices that bring honesty.\nVoices that bring empathy.","You have the ability to see humanity in stories.\nThat is a <strong>rare and beautiful quality</strong>.\nThe world needs journalists\nwho care deeply about truth and people.","I believe you will become one of them."],
+coda:"On this International Women's Day, I celebrate your voice and purpose, {N}."},
+
+{career:"Communicator",sub:"International Women's Day · Presence & Inspiration",title:"Presence That Carries Inspiration",
+stanzas:["Your presence carries inspiration, <em>{N}</em>.\nNot only because of what you say,\nbut because of how you think.\nYou approach the world with curiosity.\nYou approach ideas with courage.","That mindset creates <strong>powerful storytellers</strong>.\nI believe your words will one day\nshape conversations beyond this classroom.","But even today,\nyou already inspire growth around you."],
+coda:"On this International Women's Day, I celebrate your brilliance, {N}."},
+
+{career:"Journalist",sub:"International Women's Day · Courage to Tell",title:"Journalism Is About Courage",
+stanzas:["You remind me that journalism is about courage, <em>{N}</em>.\nThe courage to ask questions.\nThe courage to seek truth.\nAnd the courage to tell stories\nthat others may hesitate to tell.","I see that courage in you.\nIt appears in the way you think,\nthe way you observe,\nthe way you engage with ideas.","The world will benefit from that courage."],
+coda:"On this International Women's Day, I celebrate your strength, {N}."},
+
+{career:"Communicator",sub:"International Women's Day · Women Shaping Narratives",title:"Part of Something Meaningful",
+stanzas:["You are part of something meaningful, <em>{N}</em>.\nA generation of women\nwho will <strong>shape how stories are told</strong>.\nYour voice carries intelligence.\nYour perspective carries clarity.","And the world needs that clarity.\nOne day people will listen to your words\nand discover new understanding.","But today, I celebrate\nthe strength that already lives within you."],
+coda:"Happy International Women's Day, {N}."},
+
+{career:"Communicator",sub:"International Women's Day · Intelligence & Confidence",title:"A Quiet Confidence",
+stanzas:["There is a quiet confidence in you\nthat I deeply respect, <em>{N}</em>.\nYou may not always realize it,\nbut the way you express your ideas\nreveals <strong>remarkable intelligence</strong>.","Your thoughts bring depth to conversations.\nYour perspective encourages reflection.\nThose qualities will shape powerful storytelling.","And the stories you will tell\nwill influence how people see the world."],
+coda:"On this International Women's Day, I celebrate your brilliance, {N}."},
+
+{career:"Journalist",sub:"International Women's Day · The Spirit of Truth",title:"The Spirit That Never Stops",
+stanzas:["I see determination in you, <em>{N}</em>.\nThe determination to learn.\nThe determination to understand the world better.\nThat determination is powerful.","Because the greatest journalists\nare those who <strong>refuse to stop seeking truth</strong>.\nYou carry that spirit.","And I believe it will guide you\ntoward meaningful stories and impactful work."],
+coda:"On this International Women's Day, I celebrate your resilience, {N}."},
+
+{career:"Communicator",sub:"International Women's Day · Ideas That Expand the Room",title:"Something Valuable in Every Space",
+stanzas:["You bring something valuable\nto every space you enter, <em>{N}</em>.\nYour ideas expand conversations.\nYour curiosity opens new perspectives.","Those qualities create <strong>meaningful dialogue</strong>.\nAnd meaningful dialogue\nis the heart of journalism.","I believe the world will grow wiser\nbecause of voices like yours.\nToday I simply want you to remember\nthat your voice truly matters."],
+coda:"Happy International Women's Day, {N}."},
+
+{career:"Journalist",sub:"International Women's Day · Truth & Understanding",title:"People Like You",
+stanzas:["When I think about storytelling, <em>{N}</em>,\nI think about people like you.\nPeople who care about truth.\nPeople who care about understanding.","Your perspective carries depth.\nYour observations reveal insight.\nThose are the qualities that shape\n<strong>remarkable journalists</strong>.","One day your words will travel far.\nBut today I celebrate\nthe brilliance you already carry."],
+coda:"Happy International Women's Day, {N}."},
+
+{career:"Communicator",sub:"International Women's Day · Noticing What Others Miss",title:"A Thoughtful and Observant Eye",
+stanzas:["You have a way of seeing the world\nthat is thoughtful and observant, <em>{N}</em>.\nThat perspective is powerful.","Because stories become meaningful\nwhen someone notices the details others overlook.\n<strong>You have that ability.</strong>","And I believe it will help you tell stories\nthat reveal truth and humanity."],
+coda:"On this International Women's Day, I celebrate your insight and strength, {N}."},
+
+{career:"Communicator",sub:"International Women's Day · The Wisdom of Curiosity",title:"The Intelligence You Carry",
+stanzas:["Today I celebrate the intelligence you carry, <em>{N}</em>.\nNot only academic intelligence,\nbut the <strong>wisdom that comes from curiosity</strong>.\nYou seek understanding.\nYou explore ideas.","That spirit will guide you\ntoward powerful storytelling.\nThe world needs journalists who think the way you do."],
+coda:"On this International Women's Day, I celebrate the brilliance within you, {N}."},
+
+{career:"Communicator",sub:"International Women's Day · Potential to Inspire",title:"Your Journey Is Only Beginning",
+stanzas:["Your journey in journalism is only beginning, <em>{N}</em>.\nBut even now, I see <strong>potential in you</strong>.\nPotential to inform.\nPotential to inspire.","Your voice carries the ability\nto shape meaningful conversations.\nAnd those conversations\ncan influence how society grows."],
+coda:"On this International Women's Day, I celebrate the power of your voice, {N}."},
+
+{career:"Communicator",sub:"International Women's Day · Curiosity That Cares",title:"Something Admirable in How You Learn",
+stanzas:["There is something admirable\nabout the way you approach knowledge, <em>{N}</em>.\nYou are thoughtful.\nYou are curious.","Those qualities reveal someone\nwho cares deeply about <strong>understanding the world</strong>.\nJournalism thrives on that curiosity.","And I believe your voice\nwill one day reveal powerful truths."],
+coda:"On this International Women's Day, I celebrate your brilliance, {N}."},
+
+{career:"Journalist",sub:"International Women's Day · Women Who Shape Narratives",title:"The Future of Storytelling",
+stanzas:["You represent the future of storytelling, <em>{N}</em>.\nA future where <strong>women's voices\nshape narratives and challenge perspectives</strong>.\nYour ideas carry clarity.\nYour voice carries courage.","Those qualities will take you far.\nAnd the world will benefit from the stories you tell.","Today I celebrate the strength you embody."],
+coda:"Happy International Women's Day, {N}."},
+
+{career:"Journalist",sub:"International Women's Day · Minds That Seek Truth",title:"Someone Who Thinks Deeply",
+stanzas:["When I listen to your ideas, <em>{N}</em>,\nI see someone who <strong>thinks deeply</strong>.\nSomeone who seeks truth.\nThose qualities are powerful.","Because journalism requires minds\nthat refuse to accept the surface of a story.\nYou carry that mindset naturally.","And I believe it will guide you\ntoward meaningful impact."],
+coda:"On this International Women's Day, I celebrate your perspective, {N}."},
+
+{career:"Communicator",sub:"International Women's Day · Storytelling as Art",title:"Storytelling Is an Art",
+stanzas:["Your presence reminds me\nthat storytelling is an art, <em>{N}</em>.\nAn art shaped by <strong>curiosity, courage, and empathy</strong>.\nYou carry those qualities within you.","Your thoughts reveal intelligence.\nYour voice reveals confidence.\nAnd your perspective brings depth\nto every conversation.","One day your words will influence many.\nBut today, I simply celebrate you."],
+coda:"Happy International Women's Day, {N}."},
+
+{career:"Communicator",sub:"International Women's Day · You Matter",title:"Something Simple but Powerful",
+stanzas:["Today I want you to remember\nsomething simple but powerful, <em>{N}</em>.\n<strong>You matter.</strong>\nYour voice matters.\nYour ideas matter.","The stories you will tell\nwill one day help people\nunderstand the world better.\nAnd that responsibility is extraordinary.","I believe you carry the strength, intelligence,\nand courage needed for that journey."],
+coda:"On this International Women's Day, I celebrate the brilliance and purpose you carry, {N}."}
+];
+
+/* Hash */
+function hash(n){let h=5381;for(let i=0;i<n.length;i++){h=((h<<5)+h)+n.charCodeAt(i);h=h&0xffffffff;}return Math.abs(h);}
+function getPoem(n){return POEMS[hash((n.trim().toLowerCase()||'guest'))%POEMS.length];}
+function p(t,n){return t.replace(/\{N\}/g,n.trim()||'Dear One');}
+
+/* Render */
+function renderPoem(name){
+  const dn=name.trim()||'Dear One';
+  const poem=getPoem(name);
+  document.getElementById('poemName').textContent=dn;
+  document.getElementById('poemTitle').textContent=`"${poem.title}"`;
+  document.getElementById('careerTag').textContent=`For the Future ${poem.career}`;
+  document.getElementById('careerSub').textContent=poem.sub;
+  document.getElementById('poemBody').innerHTML=poem.stanzas.map(s=>`<div class="stanza">${p(s,dn).replace(/\n/g,'<br>')}</div>`).join('');
+  document.getElementById('poemCoda').innerHTML=p(poem.coda,dn).replace(/\n/g,'<br>');
+  document.getElementById('commentsList').innerHTML='';
+  document.getElementById('commentText').value='';
+  document.querySelectorAll('.rbtn').forEach(b=>{b.classList.remove('act');b.querySelectorAll('.rc')[0].textContent='0';});
+  _rs={};
+}
+
+/* Transitions */
+function unveilPoem(){
+  const name=document.getElementById('nameInput').value;
+  if(!name.trim()){
+    const i=document.getElementById('nameInput');
+    i.style.borderBottomColor='#D43F8D';
+    i.placeholder='Please enter your name first…';
+    setTimeout(()=>{i.style.borderBottomColor='';i.placeholder='Enter your name…';},2000);
+    return;
+  }
+  renderPoem(name);
+  document.getElementById('landing').classList.add('exit');
+  setTimeout(()=>{
+    document.getElementById('landing').style.display='none';
+    document.getElementById('poem-page').classList.add('visible');
+    window.scrollTo(0,0);
+  },1000);
+}
+
+function goBack(){
+  const l=document.getElementById('landing'),pp=document.getElementById('poem-page');
+  pp.classList.remove('visible');
+  l.style.display='flex';l.classList.remove('exit');
+  l.style.opacity='0';l.style.transform='scale(1.06) translateY(-28px)';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    l.style.transition='opacity .8s ease,transform .8s ease';
+    l.style.opacity='1';l.style.transform='scale(1) translateY(0)';
+  }));
+  setTimeout(()=>{l.style.transition='';},900);
+}
+
+document.getElementById('nameInput').addEventListener('keydown',e=>{if(e.key==='Enter')unveilPoem();});
+
+/* Reactions */
+let _rs={};
+function react(btn,emoji){
+  const rc=btn.querySelector('.rc'),k=emoji;
+  if(_rs[k]){_rs[k]=false;btn.classList.remove('act');rc.textContent=Math.max(0,parseInt(rc.textContent)-1);}
+  else{_rs[k]=true;btn.classList.add('act');rc.textContent=parseInt(rc.textContent)+1;burst(btn,emoji);}
+}
+
+function burst(btn,emoji){
+  const r=btn.getBoundingClientRect();
+  for(let i=0;i<6;i++){
+    const el=document.createElement('div');
+    el.textContent=emoji;
+    el.style.cssText=`position:fixed;left:${r.left+r.width/2}px;top:${r.top+r.height/2}px;font-size:1.2rem;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);animation:bst .7s ease forwards;--dx:${(Math.random()-.5)*80}px;--dy:${-40-Math.random()*60}px;`;
+    document.body.appendChild(el);setTimeout(()=>el.remove(),700);
+  }
+}
+const bstyle=document.createElement('style');
+bstyle.textContent='@keyframes bst{0%{opacity:1;transform:translate(-50%,-50%) scale(1);}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.4);}}';
+document.head.appendChild(bstyle);
+
+/* Comments */
+function postComment(){
+  const ta=document.getElementById('commentText'),txt=ta.value.trim();
+  if(!txt)return;
+  const name=document.getElementById('poemName').textContent||'You';
+  const list=document.getElementById('commentsList');
+  const div=document.createElement('div');div.className='ci';
+  div.innerHTML=`<div class="ca">${esc(name)} · just now</div><div class="ct">${esc(txt)}</div>`;
+  list.prepend(div);ta.value='';showToast('Reflection added ✦');
+}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+/* Share */
+function sharePoem(){
+  const name=document.getElementById('poemName').textContent;
+  const poem=getPoem(name);
+  const txt=`✦ Blessfield wrote me "${poem.title}" — a personal ode celebrating women who will communicate the world into being. Enter your name to receive yours:`;
+  const url=window.location.href.split('?')[0]+'?for='+encodeURIComponent(name);
+  if(navigator.share){navigator.share({title:`My Ode: ${poem.title}`,text:txt,url}).catch(()=>{});}
+  else{navigator.clipboard.writeText(txt+'\n'+url).then(()=>showToast('Copied to clipboard ✦')).catch(()=>showToast('✦ Shareable link ready'));}
+}
+
+/* Toast */
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000);}
+
+/* Auto-fill */
+(function(){const p=new URLSearchParams(window.location.search),n=p.get('for');if(n)document.getElementById('nameInput').value=decodeURIComponent(n);})();
+</script>
+</body>
+</html>
